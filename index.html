@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Hub de Defesa Cibernética</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800,900&display=swap");
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      min-height: 100vh;
+      background: #0a192f; /* Dark blue for cyber theme */
+      color: #e2e8f0;
+      padding-bottom: 150px; /* Adicionado para evitar sobreposição com o menu fixo */
+    }
+
+    header {
+      width: 100%;
+      text-align: center;
+      padding: 20px;
+      background: #1a365d;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      color: #29fd53; /* Green accent */
+    }
+
+    main {
+      width: 80%;
+      max-width: 800px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    main section {
+      display: none;
+    }
+
+    main section.active {
+      display: block;
+    }
+
+    main h2 {
+      color: #29fd53;
+      margin-bottom: 20px;
+    }
+
+    main p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    main ul {
+      list-style-type: disc;
+      padding-left: 20px;
+      text-align: left;
+    }
+
+    .images {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 20px;
+    }
+
+    .images img {
+      width: 200px;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .navigation {
+      position: fixed;
+      bottom: 20px;
+      width: 540px;
+      height: 120px;
+      background: #242433;
+      box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.5),
+        inset 5px 5px 20px rgba(255, 255, 255, 0.2),
+        inset -5px -5px 15px rgba(0, 0, 0, 0.75);
+      border-radius: 25px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000; /* Garante que o menu fique acima de outros elementos */
+    }
+
+    .navigation li {
+      position: relative;
+      list-style: none;
+      width: 80px;
+      margin: 0 5px;
+    }
+
+    .navigation li::before {
+      content: "";
+      position: absolute;
+      top: 35px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      background: #222;
+      border-radius: 50%;
+      transition: 0.5s;
+    }
+
+    .navigation li.active::before {
+      background: #0f0;
+      box-shadow: 0 0 5px #0f0, 0 0 10px #0f0, 0 0 20px #0f0, 0 0 30px #0f0,
+        0 0 40px #0f0, 0 0 50px #0f0;
+    }
+
+    .navigation li a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-decoration: none;
+    }
+
+    .navigation li a .icon {
+      position: absolute;
+      font-size: 1.75em;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #aaa;
+      border-radius: 50px;
+      transition: 0.5s;
+      transition-delay: 0.2s;
+    }
+
+    .navigation li.active a .icon {
+      background: #29fd53;
+      color: #fff;
+      transform: translateY(-55px);
+      box-shadow: 5px 5px 7px rgba(0, 0, 0, 0.25),
+        inset 2px 2px 3px rgba(255, 255, 255, 0.25),
+        inset -3px -3px 5px rgba(0, 0, 0, 0.5);
+      transition-delay: 0s;
+    }
+
+    .navigation li a .icon::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      background: #2f363e;
+      border-radius: 50%;
+      box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.5),
+        inset 2px 2px 3px rgba(255, 255, 255, 0.25),
+        inset -3px -3px 5px rgba(0, 0, 0, 0.5);
+      transform: scale(0);
+      transition: 0.5s;
+    }
+
+    .navigation li.active a .icon::before {
+      transform: scale(1);
+    }
+
+    .navigation li a .text {
+      position: absolute;
+      font-size: 0.75em;
+      color: #2f363e;
+      opacity: 0;
+      transform: translateY(20px);
+      padding: 2px 10px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 5px 5px 7px rgba(0, 0, 0, 0.25),
+        inset -3px -3px 5px rgba(0, 0, 0, 0.5);
+      transition: 0.5s;
+      transition-delay: 0s;
+    }
+
+    .navigation li.active a .text {
+      opacity: 1;
+      transform: translateY(10px);
+      transition-delay: 0.2s;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Hub de Defesa Cibernética</h1>
+  </header>
+
+  <main>
+    <section id="dashboard" class="active">
+      <h2>Painel</h2>
+      <p>Bem-vindo ao seu Hub de Defesa Cibernética. Fique protegido com as dicas e ferramentas mais recentes.</p>
+      <ul>
+        <li>Monitore sua rede em busca de ameaças.</li>
+        <li>Atualize seu software regularmente.</li>
+        <li>Use senhas fortes e únicas.</li>
+      </ul>
+      <div class="images">
+        <img src="https://cdn2.hubspot.net/hubfs/277648/light-mono@2x-8-1.jpg" alt="Imagem do Painel 1">
+        <img src="https://www.realciso.io/wp-content/uploads/Screenshot-2022-02-19-092449.png" alt="Imagem do Painel 2">
+        <img src="https://www.realciso.io/wp-content/uploads/RealCISO-Platform-Reports-Dashboard@2x.png" alt="Imagem do Painel 3">
+      </div>
+    </section>
+
+    <section id="profile">
+      <h2>Perfil de Segurança do Usuário</h2>
+      <p>Gerencie suas configurações de segurança e visualize seu status de proteção.</p>
+      <p>Autenticação de dois fatores: Ativada</p>
+      <p>Última verificação: 03 de novembro de 2025</p>
+      <div class="images">
+        <img src="https://www.slideteam.net/media/catalog/product/cache/1280x720/u/s/user_profile_information_security_icon_with_gear_wheel_slide01.jpg" alt="Imagem do Perfil 1">
+        <img src="https://static.vecteezy.com/system/resources/previews/066/531/730/non_2x/cyber-security-user-profile-and-data-protection-loginning-process-free-vector.jpg" alt="Imagem do Perfil 2">
+        <img src="https://www.infosectrain.com/wp-content/uploads/2022/10/Top-Paying-154.jpg" alt="Imagem do Perfil 3">
+      </div>
+    </section>
+
+    <section id="alerts">
+      <h2>Alertas de Segurança</h2>
+      <p>Alertas recentes:</p>
+      <ul>
+        <li>Tentativa de phishing potencial detectada.</li>
+        <li>Login incomum de dispositivo desconhecido.</li>
+        <li>Atualização de software disponível para correção de vulnerabilidade.</li>
+      </ul>
+      <div class="images">
+        <img src="https://securityreviewmag.com/wp-content/uploads/2022/07/security-alert.jpg" alt="Imagem de Alertas 1">
+        <img src="https://www.cisa.gov/sites/default/files/styles/16x9_medium/public/2023-06/alertsadvisories.png?h=999314bb&itok=kS56uIlr" alt="Imagem de Alertas 2">
+        <img src="https://thehill.com/wp-content/uploads/sites/2/2021/11/cyberattack_istock_11521.png?strip=1" alt="Imagem de Alertas 3">
+      </div>
+    </section>
+
+    <section id="resources">
+      <h2>Recursos e Ferramentas</h2>
+      <p>Acesse ferramentas para defesa cibernética:</p>
+      <ul>
+        <li>Gerador de senhas</li>
+        <li>Scanner de vulnerabilidades</li>
+        <li>Vídeos educacionais sobre cibersegurança</li>
+      </ul>
+      <div class="images">
+        <img src="https://www.timetraining.ae/uploads/studyhub/Top_10_cybersecurity_software_tools.webp" alt="Imagem de Recursos 1">
+        <img src="https://www.connectwise.com/siteassets/media/blogs/2023/01/tools-for-security-stack.jpg" alt="Imagem de Recursos 2">
+        <img src="https://www.goallsecure.com/wp-content/uploads/2023/09/image_2023_09_22T06_06_47_337Z-1024x576.png" alt="Imagem de Recursos 3">
+      </div>
+    </section>
+
+    <section id="settings">
+      <h2>Configurações</h2>
+      <p>Configure suas preferências de defesa cibernética.</p>
+      <p>Ativar atualizações automáticas: Sim/Não</p>
+      <p>Frequência de notificações: Diária/Semanal</p>
+      <div class="images">
+        <img src="https://jaro-website.s3.ap-south-1.amazonaws.com/2025/04/Cybercrime-1-4-e1745823131599.png" alt="Imagem de Configurações 1">
+        <img src="https://blog.usecure.io/hs-fs/hubfs/Strategies%20to%20Mitigate%20Cyber%20Security%20Incidents-1.jpg?width=1520&height=840&name=Strategies%20to%20Mitigate%20Cyber%20Security%20Incidents-1.jpg" alt="Imagem de Configurações 2">
+        <img src="https://cdn.prod.website-files.com/5ff66329429d880392f6cba2/66aa6157a1cb7495fb302335_1%20-%2031.07-min.jpg" alt="Imagem de Configurações 3">
+      </div>
+    </section>
+  </main>
+
+  <ul class="navigation">
+    <li class="active" data-section="dashboard">
+      <a href="#">
+        <span class="icon">
+          <ion-icon name="shield-outline"></ion-icon> <!-- Changed to shield for cyber defense -->
+        </span>
+        <span class="text">Painel</span>
+      </a>
+    </li>
+    <li data-section="profile">
+      <a href="#">
+        <span class="icon">
+          <ion-icon name="person-outline"></ion-icon>
+        </span>
+        <span class="text">Perfil</span>
+      </a>
+    </li>
+    <li data-section="alerts">
+      <a href="#">
+        <span class="icon">
+          <ion-icon name="alert-outline"></ion-icon> <!-- Changed to alert -->
+        </span>
+        <span class="text">Alertas</span>
+      </a>
+    </li>
+    <li data-section="resources">
+      <a href="#">
+        <span class="icon">
+          <ion-icon name="library-outline"></ion-icon> <!-- Changed to library for resources -->
+        </span>
+        <span class="text">Recursos</span>
+      </a>
+    </li>
+    <li data-section="settings">
+      <a href="#">
+        <span class="icon">
+          <ion-icon name="settings-outline"></ion-icon>
+        </span>
+        <span class="text">Configurações</span>
+      </a>
+    </li>
+  </ul>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    const listItems = document.querySelectorAll('.navigation li');
+    const sections = document.querySelectorAll('main section');
+
+    listItems.forEach(item => {
+      item.addEventListener('click', () => {
+        listItems.forEach(li => li.classList.remove('active'));
+        item.classList.add('active');
+
+        sections.forEach(sec => sec.classList.remove('active'));
+        const sectionId = item.getAttribute('data-section');
+        document.getElementById(sectionId).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
